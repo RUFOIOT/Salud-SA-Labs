@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Técnico-Comercial: Salud S.A. IA (V2)</title>
+    <style>
+        :root {
+            --saludsa-blue: #0056b3;
+            --accent-gold: #d4af37;
+            --accent-green: #28a745;
+            --text-dark: #333;
+            --bg-light: #f4f7fa;
+            --bg-white: #ffffff;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid var(--saludsa-blue);
+        }
+
+        h1 {
+            color: var(--saludsa-blue);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        section {
+            margin-bottom: 60px;
+            background: var(--bg-white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--saludsa-blue);
+            font-size: 2rem;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--accent-gold);
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: var(--saludsa-blue);
+            margin-bottom: 15px;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 350px;
+            background-color: #e2e8f0;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 20px 0 40px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            overflow: hidden;
+        }
+
+        .hero-img {
+            height: 400px;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, #0056b3 0%, #0088ff 100%);
+            color: white;
+            border: none;
+        }
+
+        .grid-2-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .content-box {
+            padding: 20px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        /* Agents Grid */
+        .agents-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .agent-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+        }
+
+        .agent-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            border-color: var(--saludsa-blue);
+        }
+
+        .agent-card h4 {
+            font-size: 1.4rem;
+            color: var(--saludsa-blue);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Pricing Section */
+        .pricing-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .plan-card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 40px 30px;
+            width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            border: 1px solid #eaeaea;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            border-color: var(--saludsa-blue);
+        }
+
+        .plan-card.highlight {
+            border: 2px solid var(--saludsa-blue);
+            transform: scale(1.05);
+        }
+
+        .plan-card.highlight:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--accent-gold);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .plan-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .plan-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #444;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .plan-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--saludsa-blue);
+            display: block;
+            line-height: 1;
+        }
+
+        .plan-desc {
+            font-size: 1rem;
+            color: #777;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            flex-grow: 1;
+            margin-bottom: 30px;
+        }
+
+        .plan-features li {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 30px;
+            color: #555;
+        }
+
+        .plan-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            background: var(--saludsa-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #004494;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--saludsa-blue);
+            border: 2px solid var(--saludsa-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--saludsa-blue);
+            color: white;
+        }
+
+        .insight-box {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid var(--saludsa-blue);
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-top: 30px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            color: #777;
+            border-top: 1px solid #ddd;
+        }
+    
+        /* Flowchart Styles */
+        .comparison-wrapper {
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin: 40px 0;
+            border: 1px solid #eaeaea;
+        }
+        .comparison-diagram {
+            display: flex;
+            gap: 20px;
+            align-items: stretch;
+            justify-content: space-between;
+        }
+        .flow {
+            flex: 1;
+            padding: 20px;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+        .flow.traditional { border-top: 4px solid #94a3b8; }
+        .flow.automated { border-top: 4px solid var(--accent-green); background: #f0fdf4; box-shadow: 0 0 20px rgba(40, 167, 69, 0.1); }
+        .flow h3 {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #334155;
+        }
+        .flow.automated h3 { color: #166534; }
+        .step {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 500;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            font-size: 0.95rem;
+        }
+        .step.warning { border-left: 4px solid #f59e0b; }
+        .step.highlight { border-left: 4px solid var(--accent-green); font-weight: bold; color: #15803d; }
+        .step.success { background: #dcfce7; border-color: #86efac; color: #166534; font-weight: bold; }
+        .arrow {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .vs {
+            display: flex;
+            align-items: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: #cbd5e1;
+            padding: 0 10px;
+        }
+        .split {
+            display: flex;
+            gap: 10px;
+            background: transparent; border: none; box-shadow: none; padding: 0;
+        }
+        .split > div {
+            flex: 1;
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.85rem;
+        }
+        .path-a { border-left: 3px solid var(--accent-green) !important; }
+        .path-b { border-left: 3px solid #f59e0b !important; }
+    
+        /* TECH THEME UPDATES */
+        body {
+            background-color: #0b1121; /* Dark tech background */
+            color: #e2e8f0;
+            background-image: radial-gradient(circle at top right, #1e293b 0%, transparent 40%),
+                              radial-gradient(circle at bottom left, #0f172a 0%, transparent 40%);
+        }
+
+        .container {
+            background: transparent;
+        }
+
+        section {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #f8fafc;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h1, h2, h3, .plan-title {
+            color: #38bdf8 !important;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+        
+        .subtitle { color: #94a3b8; }
+        
+        .content-box { color: #cbd5e1; }
+
+        .agent-card {
+            background: rgba(15, 23, 42, 0.8);
+            border-color: rgba(56, 189, 248, 0.3);
+            color: #cbd5e1;
+        }
+        .agent-card:hover {
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+            border-color: #38bdf8;
+        }
+        
+        /* Plan Cards Base */
+        .plan-card {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #e2e8f0;
+            overflow: hidden;
+        }
+        
+        .plan-features li { color: #cbd5e1; }
+        .plan-desc { color: #94a3b8; }
+        
+        /* Plan Image Headers */
+        .plan-img-header {
+            width: 100%;
+            height: 180px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Starter Styling */
+        .plan-card:nth-child(1) { border-top: 4px solid #3b82f6; }
+        .plan-card:nth-child(1) .plan-img-header { background-image: url('assets/plan_starter.png'); }
+        
+        /* Growth Styling */
+        .plan-card:nth-child(2) { border-top: 4px solid #8b5cf6; box-shadow: 0 0 30px rgba(139, 92, 246, 0.2); }
+        .plan-card:nth-child(2) .plan-img-header { background-image: url('assets/plan_growth.png'); }
+        
+        /* Custom Styling - The Moon/Toys */
+        .plan-card:nth-child(3) { 
+            border: 2px solid #fbbf24; 
+            box-shadow: 0 0 40px rgba(251, 191, 36, 0.4); 
+            transform: scale(1.08); 
+            z-index: 10;
+            background: linear-gradient(180deg, rgba(30,41,59,0.95) 0%, rgba(15,23,42,0.95) 100%);
+        }
+        .plan-card:nth-child(3):hover { transform: scale(1.1) translateY(-10px); box-shadow: 0 0 50px rgba(251, 191, 36, 0.6); }
+        .plan-card:nth-child(3) .plan-img-header { background-image: url('assets/plan_custom.png'); }
+        .plan-card:nth-child(3) .plan-title { color: #fbbf24 !important; text-shadow: 0 0 20px rgba(251, 191, 36, 0.5); font-size: 2.2rem; }
+        .plan-card:nth-child(3) .plan-price { color: #fbbf24; }
+        .plan-card:nth-child(3) .btn { background: #fbbf24; color: #000; box-shadow: 0 0 15px rgba(251, 191, 36, 0.5); border: none; }
+        
+        /* Flowchart Dark Mode */
+        .comparison-wrapper { background: rgba(15, 23, 42, 0.6); border-color: rgba(255,255,255,0.1); }
+        .flow { background: rgba(30, 41, 59, 0.8); }
+        .flow h3 { color: #e2e8f0; }
+        .flow.automated { background: rgba(6, 78, 59, 0.2); border-color: #10b981; }
+        .flow.automated h3 { color: #34d399; }
+        .step { background: #1e293b; color: #cbd5e1; border-color: #334155; }
+        .step.success { background: rgba(6, 78, 59, 0.5); color: #6ee7b7; border-color: #059669; }
+        .split > div { background: #1e293b; color: #cbd5e1; border-color: #334155; }
+        
+        /* Insight Box Dark */
+        .insight-box { background: rgba(56, 189, 248, 0.1); border-color: #38bdf8; color: #bae6fd; }
+
+    
+        /* ALIGNMENT OVERRIDES */
+        .pricing-container {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 30px !important;
+            align-items: stretch !important;
+            justify-content: center;
+        }
+        .plan-card {
+            width: 100% !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+        .plan-features { flex-grow: 1; }
+        .btn { margin-top: auto; }
+        
+        /* Update Image URLs to V3 */
+        .plan-card:nth-child(1) .plan-img-header { background-image: url('assets/plan_starter_v3.png') !important; }
+        .plan-card:nth-child(2) .plan-img-header { background-image: url('assets/plan_growth_v3.png') !important; }
+        .plan-card:nth-child(3) .plan-img-header { background-image: url('assets/plan_custom_v3.png') !important; }
+
+            .badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--accent-gold);
+            color: #1e293b; /* Dark text for contrast */
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 20;
+        }
+        
+        /* Specific Badge Styles */
+        .badge-growth {
+            background: #8b5cf6 !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .badge-enterprise {
+            background: #fbbf24 !important;
+            color: #000000 !important;
+            border: 1px solid #000000;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="image-placeholder hero-img">
+        <img src="assets/hero_v3.png" alt="Imagen Hero Institucional" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Propuesta Técnico-Comercial: Salud S.A.</h1>
+            
+        </header>
+
+        <section id="contexto">
+            <h2>El Desafío Estratégico</h2>
+            <div class="grid-2-col">
+                <div class="content-box">
+                    <p>En el contexto actual, la eficiencia operativa y la experiencia del cliente son diferenciadores críticos en el sector salud. Esta propuesta se centra en integrar Inteligencia Artificial a través de un ecosistema de agentes especializados para optimizar procesos clave dentro de Salud S.A., mejorando significativamente el NPS (Índice de Promotor Neto) y reduciendo costos operativos.</p>
+                    <div class="insight-box">
+                        "La meta no es reemplazar el toque humano, sino automatizar lo predecible para que el equipo humano se enfoque en lo excepcional."
+                    </div>
+                </div>
+                <div class="image-placeholder" style="height: 250px; margin: 0;">
+                    <img src="assets/desafio_v5.png" alt="Salud S.A. Corporativo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                </div>
+            </div>
+        </section>
+
+        <section id="solucion">
+            <h2>Nuestra Propuesta de Valor: Ecosistema de Agentes Inteligentes</h2>
+            <p>Hemos diseñado una arquitectura tecnológica escalable basada en agentes especializados, cada uno enfocado en una etapa crítica del ciclo de vida del afiliado y la operación interna.</p>
+            
+            <div class="agents-grid">
+                <!-- Agente 1: Liquidador -->
+                <div class="agent-card">
+                    <h4>📄 1. Agente Liquidador de Reclamos</h4>
+                    <p><strong>Beneficio principal:</strong> Ahorro en mano de obra e incremento dramático del NPS.</p>
+                    <ul>
+                        <li>Resolución de reclamos médicos en segundos, operando 24/7 (incluyendo fines de semana).</li>
+                        <li>Extracción de datos (OCR) y validación de pólizas instantánea.</li>
+                        <li><em>Inspirado en modelos de insurtech (tecnología de incubación tipo Lemonade).</em></li>
+                    </ul>
+                </div>
+
+                <!-- Agente 2: Ventas -->
+                <div class="agent-card">
+                    <h4>🤝 2. Agente de Ventas y Entrenamiento</h4>
+                    <p><strong>Beneficio principal:</strong> Mayor conversión de leads y especialización del equipo comercial.</p>
+                    <ul>
+                        <li><strong>Escuela de Ventas:</strong> Simulaciones (Role Play / Holograma) con escenarios personalizados y feedback en vivo sobre manejo de objeciones para asesores.</li>
+                        <li><strong>Sincronización HubSpot:</strong> Respuesta instantánea a leads digitales y análisis de perfil en la primera llamada.</li>
+                        <li><strong>Web Scraping (LinkedIn/Redes):</strong> Generación de *insights* del prospecto para hiper-personalizar la oferta comercial antes de la cita.</li>
+                    </ul>
+                </div>
+
+                <!-- Agente 3: Vitality -->
+                <div class="agent-card">
+                    <h4>🏃‍♂️ 3. Agente Digital Vitality</h4>
+                    <p><strong>Beneficio principal:</strong> Captación de nuevas generaciones y perfilamiento preciso de riesgo.</p>
+                    <ul>
+                        <li>Integración de conceptos <em>Move to Earn</em> (Tokens, NFTs) adaptados para un target joven.</li>
+                        <li>Análisis de tendencias de uso y <em>scraping</em> de plataformas globales como STEPN para optimizar recompensas.</li>
+                        <li>Levantamiento de información clave de riesgo real en función del ejercicio para alimentar el análisis de retención.</li>
+                    </ul>
+                </div>
+
+                <!-- Agente 4: SAC / Retención -->
+                <div class="agent-card">
+                    <h4>🛡️ 4. Agente Comercial SAC (Servicio al Cliente y Retención)</h4>
+                    <p><strong>Beneficio principal:</strong> Evitar la pérdida (churn) de clientes rentables mediante análisis profundo de riesgo.</p>
+                    <ul>
+                        <li>Trabaja en conjunto con la data del Agente Vitality. Ejemplo: un cliente de 60 años con alta siniestralidad por lesión deportiva, pero saludable según Vitality, recibe una retención amigable en vez de un alza tarifaria punitiva.</li>
+                        <li>Genera propuestas automáticas de retención para asesores (ej. excepciones de facturación, pago directo) para retener clientes VIP en riesgo de anulación.</li>
+                    </ul>
+                </div>
+
+                <!-- Agente 5: Talento Humano -->
+                <div class="agent-card">
+                    <h4>👥 5. Agente de Talento Humano</h4>
+                    <p><strong>Beneficio principal:</strong> Eficiencia en reclutamiento y medición del clima laboral en tiempo real.</p>
+                    <ul>
+                        <li><strong>Copiloto de Selección:</strong> Analiza perfiles en redes sociales, escucha entrevistas en vivo y genera *feedback* técnico sobre el match del candidato y el desempeño del entrevistador.</li>
+                        <li><strong>"Sala de Desahogo" Corporativa:</strong> Administra quejas y comentarios internos de forma segura, tabula la información y genera KPIs/tickets para mejorar el clima organizacional (ej. quejas por cafetería).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <br>
+            <div class="comparison-wrapper">
+                <h3 style="text-align: center; margin-bottom: 30px; color: var(--saludsa-blue);">Caso de Uso: Agente Liquidador OpenClaw vs Tradicional</h3>
+                <div class="comparison-diagram">
+                    <div class="flow traditional">
+                        <h3>Proceso Actual (Días)</h3>
+                        <div class="step">1. Afiliado envía factura/receta</div>
+                        <div class="arrow">↓</div>
+                        <div class="step">2. Asignación manual a analista</div>
+                        <div class="arrow">↓</div>
+                        <div class="step warning">3. Revisión humana de montos (Cuello de botella en fines de semana)</div>
+                        <div class="arrow">↓</div>
+                        <div class="step">4. Aprobación y transferencia</div>
+                        <div class="arrow">↓</div>
+                        <div class="step" style="color: #64748b;">⏳ Tiempo: 2 a 5 días laborables</div>
+                    </div>
+                    
+                    <div class="vs">VS</div>
+                    
+                    <div class="flow automated">
+                        <h3>Automatización con OpenClaw (Segundos)</h3>
+                        <div class="step">1. Afiliado envía factura/receta</div>
+                        <div class="arrow">↓</div>
+                        <div class="step highlight">2. Agente lee documentos y valida póliza en tiempo real</div>
+                        <div class="arrow">↓</div>
+                        <div class="step split">
+                            <div class="path-a">✅ Aprobación automática sin fricción (85%)</div>
+                            <div class="path-b">⚠️ Escalado a auditor humano (15%)</div>
+                        </div>
+                        <div class="arrow">↓</div>
+                        <div class="step success">3. Resolución inmediata (Mejora drástica del NPS)</div>
+                        <div class="arrow">↓</div>
+                        <div class="step success">⚡ Tiempo: < 3 minutos (Sábados y Domingos incluidos)</div>
+                    </div>
+                </div>
+            </div>
+
+            <br>
+            <div class="image-placeholder" style="height: 250px; margin: 0 0 20px 0;">
+                <img src="assets/sales_automation_v6.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+            </div>
+
+            <div class="comparison-wrapper">
+                <h3 style="text-align: center; margin-bottom: 30px; color: var(--saludsa-blue);">Caso de Uso: Agente de Ventas OpenClaw vs Tradicional</h3>
+                <div class="comparison-diagram">
+                    <div class="flow traditional">
+                        <h3>Proceso Comercial Tradicional</h3>
+                        <div class="step">1. Ingresa el Lead (Digital/Referido)</div>
+                        <div class="arrow">↓</div>
+                        <div class="step warning">2. Búsqueda manual de perfil y contacto (múltiples llamadas sin respuesta)</div>
+                        <div class="arrow">↓</div>
+                        <div class="step">3. Levantamiento de necesidades e historial médico en llamada</div>
+                        <div class="arrow">↓</div>
+                        <div class="step warning">4. Cálculos manuales y envío de cotizaciones en PDF</div>
+                        <div class="arrow">↓</div>
+                        <div class="step">5. Cierre o pérdida por falta de seguimiento</div>
+                        <div class="arrow">↓</div>
+                        <div class="step" style="color: #64748b;">⏳ Tiempo de cierre: 3 a 10 días</div>
+                    </div>
+                    
+                    <div class="vs">VS</div>
+                    
+                    <div class="flow automated">
+                        <h3>Ventas Hiperpersonalizadas (OpenClaw)</h3>
+                        <div class="step">1. Ingresa el Lead (Ej. HubSpot CRM)</div>
+                        <div class="arrow">↓</div>
+                        <div class="step highlight">2. OpenClaw hace Web Scraping (LinkedIn) para perfilar al cliente en segundos</div>
+                        <div class="arrow">↓</div>
+                        <div class="step success">3. Genera el primer contacto (WhatsApp/Llamada) con un pitch 100% personalizado</div>
+                        <div class="arrow">↓</div>
+                        <div class="step split">
+                            <div class="path-a">✅ Cierre directo (Link de pago)</div>
+                            <div class="path-b">⚠️ Escalado al humano si requiere empatía especial</div>
+                        </div>
+                        <div class="arrow">↓</div>
+                        <div class="step success">4. Feedback en vivo: La IA retroalimenta al asesor sobre manejo de objeciones (Escuela de Ventas)</div>
+                        <div class="arrow">↓</div>
+                        <div class="step success">⚡ Tiempo de conversión: < 15 Minutos</div>
+                    </div>
+                </div>
+            </div>
+
+
+        </section>
+
+        <section id="inversion">
+            <h2>Planes de Inversión (Roadmap de Implementación)</h2>
+            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 20px; width: 100%; display: block;">Estructuras de costos diseñadas para escalar junto con el valor entregado a Salud S.A.</p>
+            
+            <div class="pricing-container">
+                <!-- Plan Básico -->
+                <div class="plan-card">
+                    <div class="plan-img-header"></div>
+                    <div class="plan-header">
+                        <span class="plan-title">Plan Starter</span>
+                        <span class="plan-price">$25k<span style="font-size:1rem; font-weight:normal;">*</span></span>
+                        <p class="plan-desc">Implementación inicial enfocada en operaciones base y servicio al cliente.</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li><strong>Agente Liquidador Base:</strong> Automatización inicial de reclamos y mejora de NPS.</li>
+                        <li><strong>Agente Comercial SAC:</strong> Integración de estrategias base de retención y servicio.</li>
+                        <li>Auditoría de datos base y soporte horario hábil.</li>
+                        <li>Despliegue inicial en 4 a 6 semanas.</li>
+                        <li style="color:#38bdf8;">* Fee Mensual: $1,500 (Ejecución y mantenimiento).</li>
+                        <li style="color:#94a3b8; font-style:italic;">(Implementación guiada con personal interno de Salud S.A.)</li>
+                    </ul>
+                    <a href="https://wa.me/593999793094?text=Hola%20Felipe%2C%20estoy%20interesado%20en%20el%20Plan%20Starter%20de%20la%20propuesta%20de%20IA%20de%20OpenClaw%20para%20Salud%20S.A." target="_blank" class="btn btn-outline" style="text-decoration:none; display:block; box-sizing:border-box;">Quiero mi agente de IA</a>
+                </div>
+
+                <!-- Plan Growth -->
+                <div class="plan-card highlight">
+                    <div class="badge badge-growth">Recomendado</div>
+                    <div class="plan-img-header"></div>
+                    <div class="plan-header">
+                        <span class="plan-title">Plan Growth</span>
+                        <span class="plan-price">$55k<span style="font-size:1rem; font-weight:normal;">*</span></span>
+                        <p class="plan-desc">Despliegue del ecosistema de 5 Agentes Inteligentes con IA predictiva.</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li><strong>Agente Liquidador Avanzado</strong> (Integración profunda insurtech).</li>
+                        <li><strong>Agente Comercial SAC</strong> (Análisis predictivo de anulación).</li>
+                        <li><strong>Agente de Ventas</strong> (Integración HubSpot, Scraping, Role Play Holograma).</li>
+                        <li><strong>Agente Digital Vitality</strong> (Tokens, NFTs, Análisis de Riesgo vs Deporte).</li>
+                        <li><strong>Agente de Talento Humano</strong> (Copiloto de Selección y Sala de Desahogo).</li>
+                        <li>Soporte 24/7 y SLA garantizado.</li>
+                        <li style="color:#38bdf8;">* Fee Mensual: $2,500 (Ejecución y mantenimiento).</li>
+                        <li style="color:#fbbf24; font-weight:bold;">Incluye 1 persona In-House dedicada (Entrenamiento, automatización y capacitación).</li>
+                    </ul>
+                    <a href="https://wa.me/593999793094?text=Hola%20Felipe%2C%20estoy%20interesado%20en%20el%20Plan%20Growth%20de%20la%20propuesta%20de%20IA%20de%20OpenClaw%20para%20Salud%20S.A." target="_blank" class="btn" style="text-decoration:none; display:block; box-sizing:border-box;">Quiero mi agente de IA</a>
+                </div>
+
+                <!-- Plan Custom -->
+                <div class="plan-card">
+                    <div class="badge badge-enterprise">Enterprise</div>
+                    <div class="plan-img-header"></div>
+                    <div class="plan-header">
+                        <span class="plan-title">SaludSA Labs (Custom)</span>
+                        <span class="plan-price">$120k</span>
+                        <p class="plan-desc">Inmersión corporativa total con "SaludSA Labs".</p>
+                    </div>
+                    <ul class="plan-features">
+                        <li><strong>Agentes Ilimitados</strong> y Soporte 24/7 corporativo.</li>
+                        <li><strong>Equipo In-House:</strong> 1 Ingeniero de Software + 1 Piloto OpenClaw dedicados.</li>
+                        <li><strong>Programa "Salud Labs":</strong> Desarrollo continuo de IA Generativa, Agéntica y Machine Learning.</li>
+                        <li><strong>Formación de Talento:</strong> Preparación de entrenadores de IA y modelo "Man in the Middle".</li>
+                        <li>Acceso transversal de automatización para toda la compañía.</li>
+                    </ul>
+                    <a href="https://wa.me/593999793094?text=Hola%20Felipe%2C%20estoy%20interesado%20en%20el%20plan%20SaludSA%20Labs%20%28Custom%29%20de%20la%20propuesta%20de%20IA%20de%20OpenClaw." target="_blank" class="btn btn-outline"  style="text-decoration:none; display:block; box-sizing:border-box; border-color: #fbbf24; background-color: #fbbf24; color: #000000 !important; font-weight: 900;">Quiero mi agente de IA</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="cierre">
+            <h2>Próximos Pasos</h2>
+            <div class="image-placeholder" style="height: 300px; margin-bottom: 30px;">
+                <img src="assets/next_steps_v3.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+            </div>
+            <p style="text-align: center;">Estamos listos para iniciar un piloto (Proof of Concept) sin impacto en el entorno de producción actual. La innovación comienza con el primer paso.</p>
+            <br>
+            <a href="https://wa.me/593999793094?text=Hola%20Felipe%2C%20me%20gustar%C3%ADa%20agendar%20el%20Kick-off%20del%20piloto%20de%20OpenClaw%20para%20Salud%20S.A." target="_blank" class="btn" style="max-width: 300px; margin: 0 auto; text-decoration:none; display:block; box-sizing:border-box;">Quiero mi agente de IA</a>
+        </section>
+
+        <div class="footer">
+            <p>© 2026 Innovación y Tecnología | Preparado para Eduardo Izurieta - Salud S.A. | Versión 2.0</p>
+            <p>Confidencial y Propietario</p>
+        </div>
+    </div>
+
+</body>
+</html>
