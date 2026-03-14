@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTA - Reunión Estratégica Automatización Salud S.A.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+            padding: 2rem 1rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+        }
+        
+        .meta-info {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            margin-top: 2rem;
+        }
+        
+        .content {
+            padding: 3rem 2rem;
+        }
+        
+        .section {
+            margin-bottom: 4rem;
+        }
+        
+        .section h2 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .section h3 {
+            color: #34495e;
+            margin-top: 2rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            border-left: 4px solid #3498db;
+            padding-left: 1rem;
+        }
+        
+        .executive-summary {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 2.5rem;
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 3rem;
+        }
+        
+        .executive-summary h2 {
+            color: white;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .point-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        
+        .point-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .point-card h4 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .current-state {
+            background: #e8f4f8;
+            border-left-color: #3498db;
+        }
+        
+        .opportunities {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+        }
+        
+        .challenges {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+        
+        .recommendations {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+        
+        .process-flow {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .flow-step {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .technology-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .tech-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .tech-card h4 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .metric {
+            text-align: center;
+            background: white;
+            padding: 2rem 1rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #3498db;
+        }
+        
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .action-plan {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+        }
+        
+        .action-plan h2 {
+            color: white;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            margin-bottom: 2rem;
+        }
+        
+        .action-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #fff;
+            backdrop-filter: blur(10px);
+        }
+        
+        .priority-high {
+            border-left-color: #ff4757;
+            background: rgba(255, 71, 87, 0.2);
+        }
+        
+        .priority-medium {
+            border-left-color: #ffa502;
+            background: rgba(255, 165, 2, 0.2);
+        }
+        
+        .priority-low {
+            border-left-color: #7bed9f;
+            background: rgba(123, 237, 159, 0.2);
+        }
+        
+        .timeline {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin: 2rem 0;
+        }
+        
+        .timeline-date {
+            background: #3498db;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            width: 150px;
+            text-align: center;
+            margin-right: 2rem;
+            flex-shrink: 0;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .participants {
+            background: #ecf0f1;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .participant {
+            display: flex;
+            align-items: center;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+        }
+        
+        .participant-avatar {
+            width: 50px;
+            height: 50px;
+            background: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .signature {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ecf0f1;
+            text-align: center;
+            color: #7f8c8d;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 2rem 1rem;
+            }
+            
+            .key-points {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+            }
+            
+            .timeline-date {
+                width: 100%;
+                margin-bottom: 1rem;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 ACTA DE REUNIÓN</h1>
+            <p class="subtitle">Estrategia de Automatización e Inteligencia Artificial</p>
+            <div class="meta-info">
+                <p><strong>Empresa:</strong> Salud S.A. - Medicina Prepagada</p>
+                <p><strong>Fecha:</strong> Marzo 2026</p>
+                <p><strong>Duración:</strong> 18 minutos, 25 segundos</p>
+                <p><strong>Tipo:</strong> Reunión Estratégica - Assessment de Automatización</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="executive-summary">
+                <h2>🎯 Resumen Ejecutivo</h2>
+                <p>Reunión estratégica enfocada en evaluar oportunidades de automatización e implementación de inteligencia artificial en los procesos operacionales de Salud S.A. Se identificaron tres ámbitos principales de automatización: <strong>analítica de negocios, procesos de reembolsos y servicio al cliente</strong>. La conversación establece un enfoque metodológico gradual con fases de pilotaje, validación y despliegue progresivo.</p>
+                
+                <p>El consultor presenta su propuesta como "estratega de automatización" con enfoque en inteligencia agéntica, proponiendo la creación de "Salud S.A. Labs" para capacitación organizacional antes de implementar automatización masiva.</p>
+            </div>
+
+            <section class="section">
+                <h2>👥 Participantes</h2>
+                <div class="participants">
+                    <div class="participant">
+                        <div class="participant-avatar">FS</div>
+                        <div>
+                            <h4>Felipe Salgado</h4>
+                            <p>Salud S.A. - Liderazgo Ejecutivo</p>
+                            <p><em>Presentó estado actual de procesos y oportunidades de automatización</em></p>
+                        </div>
+                    </div>
+                    <div class="participant">
+                        <div class="participant-avatar">EA</div>
+                        <div>
+                            <h4>Consultor Estratega de Automatización</h4>
+                            <p>Especialista en IA para Seguros Médicos</p>
+                            <p><em>Perfil: Técnico en seguros + Ingeniero en negocios internacionales + Programador</em></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>📊 Estado Actual Identificado</h2>
+                <div class="key-points">
+                    <div class="point-card current-state">
+                        <h4>🏥 Analítica de Negocios</h4>
+                        <ul>
+                            <li>Sistema de redes inteligentes implementado</li>
+                            <li>Generación de información y datos existente</li>
+                            <li>Oportunidades para descubrir insights no explorados</li>
+                            <li>Potencial para control de costos y análisis profundo</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="point-card current-state">
+                        <h4>💰 Procesos de Reembolsos</h4>
+                        <ul>
+                            <li><strong>Automatización parcial:</strong> 33% de reembolsos procesados automáticamente</li>
+                            <li><strong>Preparación automatizada:</strong> 20% adicional llega pre-procesado al auditor</li>
+                            <li><strong>Proceso manual:</strong> 50% requiere revisión completa manual</li>
+                            <li><strong>Tecnología:</strong> Shift Technology (empresa francesa, 4 años de implementación)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="point-card current-state">
+                        <h4>📞 Servicio al Cliente - Dr. Salud</h4>
+                        <ul>
+                            <li><strong>Disponibilidad:</strong> Contact center 24/7</li>
+                            <li><strong>Servicios:</strong> Consultas sobre coberturas, ubicaciones, costos</li>
+                            <li><strong>Triaje médico:</strong> Enfermeros en primera línea para evaluación</li>
+                            <li><strong>Derivación:</strong> Médicos a domicilio o centros según sintomatología</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="point-card current-state">
+                        <h4>💼 Procesos Administrativos</h4>
+                        <ul>
+                            <li>Codificación médica y generación de pagos manual</li>
+                            <li>Dependencia: Diagnóstico → Procedimiento → Pago</li>
+                            <li>Tablas de honorarios médicos (principal, ayudante, anestesia)</li>
+                            <li>Proceso más atrasado en automatización identificado</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>📈 Métricas Actuales de Automatización</h2>
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <div class="metric-value">33%</div>
+                        <div class="metric-label">Reembolsos automáticos</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">20%</div>
+                        <div class="metric-label">Pre-procesados para auditor</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">50%</div>
+                        <div class="metric-label">Procesamiento manual completo</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">24/7</div>
+                        <div class="metric-label">Disponibilidad Dr. Salud</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">4</div>
+                        <div class="metric-label">Años con Shift Technology</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">95%</div>
+                        <div class="metric-label">Nivel de confianza objetivo</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>🚀 Oportunidades de Automatización Identificadas</h2>
+                <div class="key-points">
+                    <div class="point-card opportunities">
+                        <h4>🤖 Inteligencia Artificial Avanzada</h4>
+                        <ul>
+                            <li>Implementación de agentes conversacionales</li>
+                            <li>Automatización de triaje médico</li>
+                            <li>Procesamiento inteligente de consultas rutinarias</li>
+                            <li>Integración con Dr. Salud existente</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="point-card opportunities">
+                        <h4>📋 Automatización de Procesos Administrativos</h4>
+                        <ul>
+                            <li>Codificación automática diagnóstico-procedimiento</li>
+                            <li>Generación automática de pagos médicos</li>
+                            <li>Validación de documentos y facturación</li>
+                            <li>Integración con sistemas existentes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="point-card opportunities">
+                        <h4>📊 Analítica Predictiva</h4>
+                        <ul>
+                            <li>Descubrimiento de patrones no identificados</li>
+                            <li>Control predictivo de costos</li>
+                            <li>Optimización de redes de prestadores</li>
+                            <li>Detección temprana de fraudes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="point-card opportunities">
+                        <h4>🎯 Procesamiento Inteligente por Niveles</h4>
+                        <ul>
+                            <li>Auditor nivel 1, 2, 3 según complejidad</li>
+                            <li>Asignación automática por montos y tipos</li>
+                            <li>Flujos dinámicos de aprobación</li>
+                            <li>Escalamiento inteligente de casos complejos</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>⚠️ Desafíos y Consideraciones Críticas</h2>
+                <div class="key-points">
+                    <div class="point-card challenges">
+                        <h4>🔧 Madurez de Procesos</h4>
+                        <p><strong>Principio fundamental:</strong> "Para llegar a la automatización, primero debe haber un proceso maduro, bastante curado, que ya tenga pocas pruebas de error en la parte humana tradicional."</p>
+                        <ul>
+                            <li>No todo es automatizable inmediatamente</li>
+                            <li>Proceso debe estar optimizado manualmente primero</li>
+                            <li>Validación y refinamiento antes de automatizar</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="point-card challenges">
+                        <h4>👥 Gestión del Cambio Organizacional</h4>
+                        <p><strong>Concepto clave:</strong> "La IA no te quita el trabajo, pero si no usas IA, te quedas sin trabajo."</p>
+                        <ul>
+                            <li>Capacitación masiva en todos los departamentos</li>
+                            <li>Formación de "IA Champions" internos</li>
+                            <li>Resistencia al cambio tecnológico</li>
+                            <li>Necesidad de pilotos para defender implementación</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="point-card challenges">
+                        <h4>⚡ Evolución Tecnológica Acelerada</h4>
+                        <ul>
+                            <li>Nuevas tecnologías emergen constantemente</li>
+                            <li>Riesgo de casarse con una tecnología específica</li>
+                            <li>Necesidad de arquitectura flexible</li>
+                            <li>Balance entre innovación y estabilidad</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="point-card challenges">
+                        <h4>🎯 Implementación Gradual</h4>
+                        <ul>
+                            <li>Proceso paulatino, no 100% inmediato</li>
+                            <li>Necesidad de "human-in-the-loop"</li>
+                            <li>Validación continua con datos históricos</li>
+                            <li>95% de confianza antes de despliegue completo</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>🛠️ Stack Tecnológico Propuesto</h2>
+                <div class="technology-stack">
+                    <div class="tech-card">
+                        <h4>Claude (Anthropic)</h4>
+                        <p>Procesamiento de lenguaje natural avanzado para documentos y consultas complejas</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>Perplexity</h4>
+                        <p>Búsqueda inteligente y análisis de información médica y regulatoria</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>OpenClaw</h4>
+                        <p>Orquestación de agentes y automatización de workflows empresariales</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4>Nano NeMo (NVIDIA)</h4>
+                        <p>Modelos especializados para procesamiento médico y análisis predictivo</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>🔄 Metodología de Implementación Propuesta</h2>
+                <div class="process-flow">
+                    <div class="flow-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <div class="step-title">Evaluación y Maduración de Procesos</div>
+                            <p>Análisis profundo de procesos existentes, identificación de gaps, optimización manual antes de automatizar</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <div class="step-title">Desarrollo de Piloto</div>
+                            <p>Implementación controlada en ambiente de prueba con datos históricos validados</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <div class="step-title">Validación y Confianza</div>
+                            <p>Procesamiento de liquidaciones pasadas, medición de precisión, objetivo 95% de confianza</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <div class="step-title">Despliegue Operacional Interno</div>
+                            <p>Implementación en ambiente productivo interno con supervisión humana</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <div class="step-title">Salida Externa a Clientes</div>
+                            <p>Despliegue completo cara al cliente donde el error no es justificación</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>🎓 Propuesta "Salud S.A. Labs"</h2>
+                <div class="point-card recommendations">
+                    <h4>💡 Concepto de Escuela de IA Corporativa</h4>
+                    <p>Crear un centro interno de capacitación y desarrollo en inteligencia artificial antes de implementar automatización masiva.</p>
+                    
+                    <h5>Objetivos:</h5>
+                    <ul>
+                        <li>Formar "IA Champions" en cada departamento</li>
+                        <li>Capacitar auditores médicos en herramientas IA</li>
+                        <li>Desarrollar competencias en enfermeros, agentes comerciales</li>
+                        <li>Crear cultura de adopción tecnológica</li>
+                    </ul>
+                    
+                    <h5>Departamentos a Capacitar:</h5>
+                    <ul>
+                        <li><strong>Medicina:</strong> Doctores y enfermeros en triaje IA</li>
+                        <li><strong>Operaciones:</strong> Auditores médicos, procesamiento</li>
+                        <li><strong>Comercial:</strong> Agentes de ventas y atención</li>
+                        <li><strong>Tecnología:</strong> Implementación y mantenimiento</li>
+                        <li><strong>RRHH:</strong> Gestión del cambio organizacional</li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="action-plan">
+                <h2>📋 Plan de Acción Recomendado</h2>
+                
+                <div class="action-item priority-high">
+                    <h4>🚨 PRIORIDAD ALTA - Fase 1 (Próximos 30 días)</h4>
+                    <ul>
+                        <li><strong>Assessment detallado de procesos:</strong> Mapeo completo de workflows actuales</li>
+                        <li><strong>Identificación de proceso piloto:</strong> Seleccionar área específica para primer piloto</li>
+                        <li><strong>Definición de KPIs:</strong> Métricas de éxito y niveles de confianza</li>
+                        <li><strong>Conformación de equipo:</strong> IA Champions y stakeholders clave</li>
+                    </ul>
+                </div>
+                
+                <div class="action-item priority-high">
+                    <h4>🚨 PRIORIDAD ALTA - Fase 2 (Mes 2-3)</h4>
+                    <ul>
+                        <li><strong>Desarrollo del piloto:</strong> Implementación controlada en ambiente test</li>
+                        <li><strong>Capacitación inicial:</strong> Formar primer grupo de IA Champions</li>
+                        <li><strong>Validación con datos históricos:</strong> Procesar liquidaciones pasadas</li>
+                        <li><strong>Medición de precisión:</strong> Alcanzar 95% de nivel de confianza</li>
+                    </ul>
+                </div>
+                
+                <div class="action-item priority-medium">
+                    <h4>⚠️ PRIORIDAD MEDIA - Fase 3 (Mes 4-6)</h4>
+                    <ul>
+                        <li><strong>Escalamiento controlado:</strong> Despliegue operacional interno</li>
+                        <li><strong>Implementación "Salud S.A. Labs":</strong> Escuela de IA corporativa</li>
+                        <li><strong>Capacitación masiva:</strong> Todos los departamentos identificados</li>
+                        <li><strong>Optimización y ajustes:</strong> Basados en feedback operacional</li>
+                    </ul>
+                </div>
+                
+                <div class="action-item priority-low">
+                    <h4>✅ PRIORIDAD BAJA - Fase 4 (Mes 7+)</h4>
+                    <ul>
+                        <li><strong>Despliegue externo:</strong> Interacción directa con clientes</li>
+                        <li><strong>Automatización completa:</strong> Reducción significativa intervención manual</li>
+                        <li><strong>Expansión a otras áreas:</strong> Replicar éxito en otros procesos</li>
+                        <li><strong>Mejora continua:</strong> Optimización basada en ML y feedback</li>
+                    </ul>
+                </div>
+            </div>
+
+            <section class="section">
+                <h2>📅 Timeline Propuesto</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">
+                            <strong>Mes 1</strong><br>
+                            Marzo 2026
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Assessment y Diseño</h4>
+                            <ul>
+                                <li>Mapeo detallado de procesos</li>
+                                <li>Selección de proceso piloto</li>
+                                <li>Definición de arquitectura tecnológica</li>
+                                <li>Conformación de equipo proyecto</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-date">
+                            <strong>Mes 2-3</strong><br>
+                            Abril-Mayo 2026
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Desarrollo e Implementación Piloto</h4>
+                            <ul>
+                                <li>Desarrollo de solución IA específica</li>
+                                <li>Testing con datos históricos</li>
+                                <li>Validación y ajustes</li>
+                                <li>Capacitación inicial de IA Champions</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-date">
+                            <strong>Mes 4-6</strong><br>
+                            Junio-Agosto 2026
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Escalamiento y Capacitación</h4>
+                            <ul>
+                                <li>Despliegue operacional interno</li>
+                                <li>Lanzamiento "Salud S.A. Labs"</li>
+                                <li>Capacitación masiva organizacional</li>
+                                <li>Monitoreo y optimización continua</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-date">
+                            <strong>Mes 7+</strong><br>
+                            Septiembre+ 2026
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Despliegue Completo</h4>
+                            <ul>
+                                <li>Automatización cara al cliente</li>
+                                <li>Expansión a otros procesos</li>
+                                <li>Medición de ROI y eficiencias</li>
+                                <li>Mejora continua y evolución</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>🎯 Próximos Pasos Inmediatos</h2>
+                <div class="recommendations">
+                    <div class="point-card">
+                        <h4>📊 1. Assessment Detallado</h4>
+                        <p>Realizar análisis exhaustivo de los procesos actuales de reembolsos, identificando específicamente:</p>
+                        <ul>
+                            <li>Bottlenecks en el flujo actual</li>
+                            <li>Tipos de casos que requieren intervención manual</li>
+                            <li>Criterios de complejidad para niveles de auditor</li>
+                            <li>Integración con Shift Technology existente</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="point-card">
+                        <h4>🤖 2. Definición del Piloto</h4>
+                        <p>Seleccionar proceso específico para primer piloto, priorizando:</p>
+                        <ul>
+                            <li>Reembolsos de baja complejidad (actualmente 33% automatizado)</li>
+                            <li>Casos con patrones predecibles</li>
+                            <li>Volumen suficiente para validación estadística</li>
+                            <li>Impacto medible en eficiencia operacional</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="point-card">
+                        <h4>👥 3. Conformación de Equipo</h4>
+                        <p>Identificar y asignar recursos clave:</p>
+                        <ul>
+                            <li>Líder de proyecto interno (IA Champion principal)</li>
+                            <li>Auditor médico senior para validación</li>
+                            <li>Representante de IT para integración técnica</li>
+                            <li>Stakeholder de operaciones para casos de uso</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="point-card">
+                        <h4>📈 4. Definición de KPIs</h4>
+                        <p>Establecer métricas claras de éxito:</p>
+                        <ul>
+                            <li>Nivel de automatización objetivo (target: 95% confianza)</li>
+                            <li>Reducción de tiempo de procesamiento</li>
+                            <li>Precisión vs. proceso manual actual</li>
+                            <li>Satisfacción de auditores médicos</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <div class="signature">
+                <p><strong>ACTA GENERADA POR:</strong> Tony Cross 🐕‍🦺 - OpenClaw Agent Orchestrator</p>
+                <p><strong>FECHA:</strong> Viernes 13 de Marzo, 2026 - 17:30 GMT-5</p>
+                <p><strong>BASADO EN:</strong> Transcripción completa de reunión estratégica de 18:25 minutos</p>
+                <p><em>Esta acta refleja fielmente los puntos discutidos y las recomendaciones estratégicas consensuadas en la reunión.</em></p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📄 DOCUMENTO CONFIDENCIAL - SALUD S.A.</p>
+            <p>Estrategia de Automatización e Inteligencia Artificial - Marzo 2026</p>
+        </div>
+    </div>
+</body>
+</html>
